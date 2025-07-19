@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "name": "Oxford Street",
+    "latitude": 51.5152,
+    "longitude": -0.1414,
+    "annual_turnover": 1250000,
+    "description": "One of the busiest Costa locations in central London, near Oxford Circus.",
+    "city": "London"
+  },
+  {
+    "id": 2,
+    "name": "Piccadilly Circus",
+    "latitude": 51.5101,
+    "longitude": -0.1346,
+    "annual_turnover": 1180000,
+    "description": "Prime tourist location with high foot traffic.",
+    "city": "London"
+  },
+  {
+    "id": 3,
+    "name": "The Strand",
+    "latitude": 51.5114,
+    "longitude": -0.1222,
+    "annual_turnover": 985000,
+    "description": "Popular with theater-goers and professionals in the area.",
+    "city": "London"
+  },
+  {
+    "id": 4,
+    "name": "Victoria Station",
+    "latitude": 51.4952,
+    "longitude": -0.1437,
+    "annual_turnover": 1320000,
+    "description": "Major transport hub location with constant customer flow.",
+    "city": "London"
+  },
+  {
+    "id": 5,
+    "name": "Liverpool Street Station",
+    "latitude": 51.5185,
+    "longitude": -0.0808,
+    "annual_turnover": 1260000,
+    "description": "Busy commuter station with high morning rush.",
+    "city": "London"
+  },
+  {
+    "id": 6,
+    "name": "Canary Wharf",
+    "latitude": 51.5054,
+    "longitude": -0.0235,
+    "annual_turnover": 1150000,
+    "description": "Popular with financial district professionals.",
+    "city": "London"
+  },
+  {
+    "id": 7,
+    "name": "Covent Garden",
+    "latitude": 51.5129,
+    "longitude": -0.1243,
+    "annual_turnover": 1050000,
+    "description": "Tourist hotspot in a vibrant shopping area.",
+    "city": "London"
+  },
+  {
+    "id": 8,
+    "name": "Westminster",
+    "latitude": 51.5013,
+    "longitude": -0.1253,
+    "annual_turnover": 940000,
+    "description": "Near government buildings and tourist attractions.",
+    "city": "London"
+  },
+  {
+    "id": 9,
+    "name": "Camden High Street",
+    "latitude": 51.5394,
+    "longitude": -0.1423,
+    "annual_turnover": 870000,
+    "description": "Trendy location in North London.",
+    "city": "London"
+  },
+  {
+    "id": 10,
+    "name": "King's Cross St. Pancras",
+    "latitude": 51.5308,
+    "longitude": -0.1238,
+    "annual_turnover": 1280000,
+    "description": "International rail terminal with high visitor numbers.",
+    "city": "London"
+  },
+  {
+    "id": 11,
+    "name": "Manchester Arndale",
+    "latitude": 53.4839,
+    "longitude": -2.2419,
+    "annual_turnover": 950000,
+    "description": "One of the busiest shopping centers in the UK.",
+    "city": "Manchester"
+  },
+  {
+    "id": 12,
+    "name": "Piccadilly Gardens",
+    "latitude": 53.4808,
+    "longitude": -2.2376,
+    "annual_turnover": 920000,
+    "description": "Central Manchester location with high foot traffic.",
+    "city": "Manchester"
+  },
+  {
+    "id": 13,
+    "name": "Manchester Airport Terminal 1",
+    "latitude": 53.3652,
+    "longitude": -2.2780,
+    "annual_turnover": 1100000,
+    "description": "Popular with travelers at one of the UK's busiest airports.",
+    "city": "Manchester"
+  },
+  {
+    "id": 14,
+    "name": "Bullring Shopping Centre",
+    "latitude": 52.4776,
+    "longitude": -1.8932,
+    "annual_turnover": 980000,
+    "description": "Prime retail location in the heart of Birmingham.",
+    "city": "Birmingham"
+  },
+  {
+    "id": 15,
+    "name": "New Street Station",
+    "latitude": 52.4778,
+    "longitude": -1.8993,
+    "annual_turnover": 1050000,
+    "description": "Major transport hub in the Midlands.",
+    "city": "Birmingham"
+  },
+  {
+    "id": 16,
+    "name": "Brindleyplace",
+    "latitude": 52.4774,
+    "longitude": -1.9143,
+    "annual_turnover": 860000,
+    "description": "Canal-side location popular with office workers.",
+    "city": "Birmingham"
+  },
+  {
+    "id": 17,
+    "name": "Princes Street",
+    "latitude": 55.9524,
+    "longitude": -3.1915,
+    "annual_turnover": 930000,
+    "description": "Prime shopping street with castle views.",
+    "city": "Edinburgh"
+  },
+  {
+    "id": 18,
+    "name": "Royal Mile",
+    "latitude": 55.9505,
+    "longitude": -3.1744,
+    "annual_turnover": 895000,
+    "description": "Historic tourist hotspot.",
+    "city": "Edinburgh"
+  },
+  {
+    "id": 19,
+    "name": "Edinburgh Waverley Station",
+    "latitude": 55.9521,
+    "longitude": -3.1891,
+    "annual_turnover": 1020000,
+    "description": "Main railway station in central Edinburgh.",
+    "city": "Edinburgh"
+  },
+  {
+    "id": 20,
+    "name": "Buchanan Galleries",
+    "latitude": 55.8642,
+    "longitude": -4.2518,
+    "annual_turnover": 875000,
+    "description": "Major shopping center in central Glasgow.",
+    "city": "Glasgow"
+  },
+  {
+    "id": 21,
+    "name": "Glasgow Central Station",
+    "latitude": 55.8590,
+    "longitude": -4.2578,
+    "annual_turnover": 1080000,
+    "description": "Busiest railway station in Scotland.",
+    "city": "Glasgow"
+  },
+  {
+    "id": 22,
+    "name": "Bristol Cabot Circus",
+    "latitude": 51.4593,
+    "longitude": -2.5879,
+    "annual_turnover": 820000,
+    "description": "Modern shopping center in Bristol city center.",
+    "city": "Bristol"
+  },
+  {
+    "id": 23,
+    "name": "Liverpool ONE",
+    "latitude": 53.4025,
+    "longitude": -2.9874,
+    "annual_turnover": 880000,
+    "description": "Major shopping and leisure complex.",
+    "city": "Liverpool"
+  },
+  {
+    "id": 24,
+    "name": "Cardiff Queen Street",
+    "latitude": 51.4814,
+    "longitude": -3.1748,
+    "annual_turnover": 750000,
+    "description": "Main shopping street in Cardiff.",
+    "city": "Cardiff"
+  },
+  {
+    "id": 25,
+    "name": "Leeds Trinity",
+    "latitude": 53.7967,
+    "longitude": -1.5437,
+    "annual_turnover": 840000,
+    "description": "Shopping center in the heart of Leeds.",
+    "city": "Leeds"
+  },
+  {
+    "id": 26,
+    "name": "Newcastle Eldon Square",
+    "latitude": 54.9754,
+    "longitude": -1.6160,
+    "annual_turnover": 795000,
+    "description": "Major shopping center in Newcastle upon Tyne.",
+    "city": "Newcastle"
+  },
+  {
+    "id": 27,
+    "name": "Sheffield Meadowhall",
+    "latitude": 53.4147,
+    "longitude": -1.4135,
+    "annual_turnover": 910000,
+    "description": "One of the largest shopping centers in the UK.",
+    "city": "Sheffield"
+  },
+  {
+    "id": 28,
+    "name": "Nottingham Victoria Centre",
+    "latitude": 52.9554,
+    "longitude": -1.1482,
+    "annual_turnover": 780000,
+    "description": "Shopping center in central Nottingham.",
+    "city": "Nottingham"
+  },
+  {
+    "id": 29,
+    "name": "Brighton Churchill Square",
+    "latitude": 50.8225,
+    "longitude": -0.1462,
+    "annual_turnover": 830000,
+    "description": "Shopping center close to the seafront.",
+    "city": "Brighton"
+  },
+  {
+    "id": 30,
+    "name": "Oxford High Street",
+    "latitude": 51.7522,
+    "longitude": -1.2558,
+    "annual_turnover": 760000,
+    "description": "Historic high street location popular with students and tourists.",
+    "city": "Oxford"
+  },
+  {
+    "id": 31,
+    "name": "Cambridge Grand Arcade",
+    "latitude": 52.2042,
+    "longitude": -0.1207,
+    "annual_turnover": 770000,
+    "description": "Modern shopping center in historic Cambridge.",
+    "city": "Cambridge"
+  },
+  {
+    "id": 32,
+    "name": "Bath SouthGate",
+    "latitude": 51.3789,
+    "longitude": -2.3586,
+    "annual_turnover": 740000,
+    "description": "Shopping center in the World Heritage city.",
+    "city": "Bath"
+  },
+  {
+    "id": 33,
+    "name": "York Parliament Street",
+    "latitude": 53.9591,
+    "longitude": -1.0815,
+    "annual_turnover": 730000,
+    "description": "Central location in historic York.",
+    "city": "York"
+  },
+  {
+    "id": 34,
+    "name": "Aberdeen Union Square",
+    "latitude": 57.1445,
+    "longitude": -2.0964,
+    "annual_turnover": 850000,
+    "description": "Major shopping center in Aberdeen.",
+    "city": "Aberdeen"
+  },
+  {
+    "id": 35,
+    "name": "Belfast Victoria Square",
+    "latitude": 54.5969,
+    "longitude": -5.9280,
+    "annual_turnover": 810000,
+    "description": "Premier shopping destination in Belfast.",
+    "city": "Belfast"
+  },
+  {
+    "id": 36,
+    "name": "Reading Oracle",
+    "latitude": 51.4541,
+    "longitude": -0.9711,
+    "annual_turnover": 790000,
+    "description": "Riverside shopping and leisure complex.",
+    "city": "Reading"
+  },
+  {
+    "id": 37,
+    "name": "Southampton WestQuay",
+    "latitude": 50.9048,
+    "longitude": -1.4043,
+    "annual_turnover": 830000,
+    "description": "Major shopping center in Southampton.",
+    "city": "Southampton"
+  },
+  {
+    "id": 38,
+    "name": "Exeter High Street",
+    "latitude": 50.7236,
+    "longitude": -3.5273,
+    "annual_turnover": 690000,
+    "description": "Main shopping street in Exeter.",
+    "city": "Exeter"
+  },
+  {
+    "id": 39,
+    "name": "Plymouth Drake Circus",
+    "latitude": 50.3743,
+    "longitude": -4.1394,
+    "annual_turnover": 720000,
+    "description": "Major shopping center in Plymouth.",
+    "city": "Plymouth"
+  },
+  {
+    "id": 40,
+    "name": "Norwich Chapelfield",
+    "latitude": 52.6283,
+    "longitude": 1.2894,
+    "annual_turnover": 710000,
+    "description": "Shopping mall in Norwich city center.",
+    "city": "Norwich"
+  },
+  {
+    "id": 41,
+    "name": "Leicester Highcross",
+    "latitude": 52.6368,
+    "longitude": -1.1397,
+    "annual_turnover": 760000,
+    "description": "Large shopping center in Leicester.",
+    "city": "Leicester"
+  },
+  {
+    "id": 42,
+    "name": "Milton Keynes Centre",
+    "latitude": 52.0442,
+    "longitude": -0.7576,
+    "annual_turnover": 730000,
+    "description": "Central location in Milton Keynes shopping district.",
+    "city": "Milton Keynes"
+  },
+  {
+    "id": 43,
+    "name": "Swansea Quadrant",
+    "latitude": 51.6217,
+    "longitude": -3.9449,
+    "annual_turnover": 680000,
+    "description": "Main shopping center in Swansea.",
+    "city": "Swansea"
+  },
+  {
+    "id": 44,
+    "name": "Gatwick Airport South Terminal",
+    "latitude": 51.1537,
+    "longitude": -0.1589,
+    "annual_turnover": 1150000,
+    "description": "Busy airport location with international travelers.",
+    "city": "London"
+  },
+  {
+    "id": 45,
+    "name": "Heathrow Terminal 5",
+    "latitude": 51.4700,
+    "longitude": -0.4892,
+    "annual_turnover": 1380000,
+    "description": "One of the busiest airport terminals in Europe.",
+    "city": "London"
+  },
+  {
+    "id": 46,
+    "name": "Bournemouth Square",
+    "latitude": 50.7197,
+    "longitude": -1.8788,
+    "annual_turnover": 710000,
+    "description": "Central location in the coastal town.",
+    "city": "Bournemouth"
+  },
+  {
+    "id": 47,
+    "name": "Coventry West Orchards",
+    "latitude": 52.4097,
+    "longitude": -1.5112,
+    "annual_turnover": 690000,
+    "description": "Shopping center in Coventry city center.",
+    "city": "Coventry"
+  },
+  {
+    "id": 48,
+    "name": "Dundee Overgate",
+    "latitude": 56.4612,
+    "longitude": -2.9707,
+    "annual_turnover": 650000,
+    "description": "Major shopping center in Dundee.",
+    "city": "Dundee"
+  },
+  {
+    "id": 49,
+    "name": "Wolverhampton Mander Centre",
+    "latitude": 52.5855,
+    "longitude": -2.1280,
+    "annual_turnover": 620000,
+    "description": "City center shopping mall.",
+    "city": "Wolverhampton"
+  },
+  {
+    "id": 50,
+    "name": "Chester Foregate Street",
+    "latitude": 53.1914,
+    "longitude": -2.8912,
+    "annual_turnover": 700000,
+    "description": "Main shopping street in historic Chester.",
+    "city": "Chester"
+  }
+]
