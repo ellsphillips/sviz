@@ -7,7 +7,7 @@
 	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
 	import SvizLogo from '$lib/components/sviz-logo.svelte';
 	import type { ComponentProps } from 'svelte';
-	import NavSecondary from './nav-secondary.svelte';
+	import NavSecondary from '$lib/components/nav/nav-secondary.svelte';
 
 	const data = {
 		navMain: [
@@ -24,20 +24,34 @@
 				url: '/dark-mode'
 			}
 		],
-		components: [
+		controls: [
 			{
-				name: 'Compound',
-				url: '/compound'
-			},
-			{
-				name: 'Time filter',
-				url: '/time-filter'
-			},
-			{
-				name: 'Timestep change',
-				url: '/timestep-change'
+				title: 'Animated Tabs',
+				url: '/animated-tabs'
 			}
-		]
+		],
+		charts: {
+			cartesian: [
+				{
+					title: 'Compound',
+					url: '/compound'
+				},
+				{
+					title: 'Time filter',
+					url: '/time-filter'
+				},
+				{
+					title: 'Timestep change',
+					url: '/timestep-change'
+				}
+			],
+			geo: [
+				{
+					title: 'Choropleth',
+					url: '/choropleth'
+				}
+			]
+		}
 	};
 
 	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
@@ -49,14 +63,10 @@
 		<NavMain items={data.navMain} />
 	</Sidebar.Header>
 	<Sidebar.Content>
-		<NavComponents components={data.components} />
-		<NavSecondary
-			items={[
-				{ title: 'Introduction', url: '#', icon: ChartAreaIcon },
-				{ title: 'Installation', url: '#', icon: ChartBarIcon },
-				{ title: 'Usage', url: '#', icon: ChartLineIcon }
-			]}
-		/>
+		<NavSecondary title="Controls" items={data.controls} />
+		{#each Object.entries(data.charts) as [title, items]}
+			<NavSecondary {items} title={title.charAt(0).toUpperCase() + title.slice(1)} />
+		{/each}
 	</Sidebar.Content>
 	<Sidebar.Rail />
 </Sidebar.Root>

@@ -6,7 +6,7 @@
 	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
 	import LinkIcon from '@lucide/svelte/icons/link';
 
-	let { components }: { components: { name: string; url: string }[] } = $props();
+	let { components }: { components: { title: string; url: string }[] } = $props();
 
 	const sidebar = useSidebar();
 </script>
@@ -14,12 +14,12 @@
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
 	<Sidebar.GroupLabel>Components</Sidebar.GroupLabel>
 	<Sidebar.Menu>
-		{#each components as item (item.name)}
+		{#each components as item (item.title)}
 			<Sidebar.MenuItem>
 				<Sidebar.MenuButton>
 					{#snippet child({ props })}
-						<a href={item.url} title={item.name} {...props}>
-							<span>{item.name}</span>
+						<a href={item.url} title={item.title} {...props}>
+							<span>{item.title}</span>
 						</a>
 					{/snippet}
 				</Sidebar.MenuButton>
