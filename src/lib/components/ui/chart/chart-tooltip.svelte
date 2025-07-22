@@ -129,20 +129,20 @@
 						{/if}
 						<div
 							class={cn(
-								'flex flex-1 shrink-0 justify-between leading-none',
+								'flex flex-1 shrink-0 gap-6 leading-none',
 								nestLabel ? 'items-end' : 'items-center'
 							)}
 						>
-							<div class="grid gap-1.5">
+							<div class="grid min-w-0 flex-1 gap-1.5">
 								{#if nestLabel}
 									{@render TooltipLabel()}
 								{/if}
-								<span class="text-muted-foreground">
+								<span class="text-muted-foreground max-w-xs truncate">
 									{itemConfig?.label || item.name}
 								</span>
 							</div>
 							{#if item.value !== undefined}
-								<span class="text-foreground font-mono font-medium tabular-nums">
+								<span class="text-foreground flex-shrink-0 font-mono font-medium tabular-nums">
 									{item.value.toLocaleString()}
 								</span>
 							{/if}

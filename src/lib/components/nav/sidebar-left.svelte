@@ -13,29 +13,29 @@
 		navMain: [
 			{
 				title: 'Introduction',
-				url: '#'
+				url: '/'
 			},
 			{
 				title: 'Installation',
-				url: '#'
+				url: '/installation'
 			},
 			{
 				title: 'Dark mode',
-				url: '#'
+				url: '/dark-mode'
 			}
 		],
 		components: [
 			{
 				name: 'Compound',
-				url: '#'
+				url: '/compound'
 			},
 			{
 				name: 'Time filter',
-				url: '#'
+				url: '/time-filter'
 			},
 			{
 				name: 'Timestep change',
-				url: '#'
+				url: '/timestep-change'
 			}
 		]
 	};
