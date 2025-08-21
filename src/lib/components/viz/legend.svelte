@@ -12,6 +12,7 @@
 		}[];
 		colours?: string[];
 		marker?: number | null;
+		class?: string;
 	}
 
 	let {
@@ -24,11 +25,12 @@
 			'var(--color-blue-400)',
 			'var(--color-blue-500)'
 		],
-		marker = null
+		marker = null,
+		class: className
 	}: Props = $props();
 </script>
 
-<div class={cn('w-full rounded-sm border p-4', `h-[80px]`)}>
+<div class={cn('h-[46px] w-full', className)}>
 	<BarChart
 		{data}
 		x={['start', 'end']}
@@ -65,9 +67,9 @@
 		{/snippet}
 
 		{#snippet axis({ context })}
-			<Axis placement="bottom" tickLength={0} ticks={[15, 16, 18.5, 25, 30, 35, 40]}>
+			<Axis placement="bottom" tickLength={0} ticks={data.map((d) => d.start)}>
 				{#snippet tickLabel({ props })}
-					<Text {...props} textAnchor={props.value === '40' ? 'end' : 'start'} />
+					<Text {...props} textAnchor={props.value === context.xDomain[1] ? 'end' : 'start'} />
 				{/snippet}
 			</Axis>
 		{/snippet}

@@ -22,7 +22,7 @@
 
 	const filteredData = $derived(
 		data.filter((item: { date: Date }) => {
-			const referenceDate = new Date('2024-06-30');
+			const referenceDate = new Date(data[data.length - 1].date);
 			let daysToSubtract = 90;
 			if (timeRange === 'week') {
 				daysToSubtract = 7;

@@ -3,47 +3,17 @@
 	import * as Card from '$lib/components/ui/card/index.js';
 	import * as Chart from '$lib/components/ui/chart/index.js';
 	import Button from '$lib/components/ui/button/button.svelte';
+	import Choropleth from '$lib/components/viz/choropleth.svelte';
 
-	const data = [
-		{
-			label: 'Severely deprived',
-			start: 15,
-			end: 16
-		},
-		{
-			label: 'Deprived',
-			start: 16,
-			end: 18.5
-		},
-		{
-			label: 'Normal',
-			start: 18.5,
-			end: 25
-		},
-		{
-			label: 'Moderately affluent',
-			start: 25,
-			end: 30
-		},
-		{
-			label: 'Affluent',
-			start: 30,
-			end: 35
-		},
-		{
-			label: 'Greatly affluent',
-			start: 35,
-			end: 40
-		}
-	];
+	let { data } = $props();
 
 	function generateRandomLegendNumber() {
-		const min = data[0].start;
-		const max = data[data.length - 1].end;
+		const min = data.breaks[0].start;
+		const max = data.breaks[data.breaks.length - 1].end;
 		return Math.floor(Math.random() * (max - min + 1)) + min;
 	}
 
-	let marker = $state(data[data.length / 2].end - data.length);
+	let marker = $state(data.breaks[data.breaks.length / 2].end - data.breaks.length);
 </script>
 
 <Card.Root class="gap-0">
@@ -62,7 +32,9 @@
 		</Button>
 
 		<Chart.Container config={{}} class="aspect-auto w-full">
-			<Legend {marker} {data} />
+			<Choropleth {data} />
+
+			<Legend {marker} data={data.breaks} />
 		</Chart.Container>
 	</Card.Content>
 </Card.Root>
