@@ -1,51 +1,102 @@
 #!/usr/bin/env python3
 """
-Generate fake population data for NUTS geography levels.
+Generate fake timeseries data for NUTS geography levels.
 
-This script reads the NUTS geojson files and generates corresponding
-population data files with values based on distance from London.
-Affluence is highest in London and decreases with distance.
+This script is configurable to generate different metrics (affluence, language speakers, etc.)
+with values based on distance from configurable origin points.
+Data includes monthly values over 3 years (2023-2025) with temporal variation.
 """
 
 import json
 import math
 import random
+from datetime import datetime, timedelta
 from pathlib import Path
+from typing import TypedDict
 
 # Configuration
 DATA_DIR = Path(__file__).parent.parent / "static" / "data" / "geo"
 OUTPUT_DIR = DATA_DIR
 
-# London coordinates (approximate center)
-LONDON_LAT = 51.49
-LONDON_LON = -0.31
+# Timeseries configuration
+START_DATE = datetime(2023, 1, 1)
+END_DATE = datetime(2025, 12, 31)
+
+
+class ScenarioConfig(TypedDict):
+    """Configuration for a data generation scenario."""
+
+    name: str
+    origin_lat: float
+    origin_lon: float
+    min_value: int
+    max_value: int
+    max_distance_km: float
+    curve_factor: float
+    seasonal_variation: float
+    value_suffix: str
+    description: str
+
+
+# Define scenarios
+SCENARIOS = {
+    "affluence": ScenarioConfig(
+        name="affluence",
+        origin_lat=51.49,  # London
+        origin_lon=-0.31,
+        min_value=100,
+        max_value=1000,
+        max_distance_km=800,
+        curve_factor=2.5,
+        seasonal_variation=0.15,
+        value_suffix="",
+        description="Affluence index (highest in London, decreases with distance)",
+    ),
+    "welsh-speakers": ScenarioConfig(
+        name="welsh-speakers",
+        origin_lat=53.14,  # Caernarfon, Gwynedd (Welsh-speaking heartland)
+        origin_lon=-4.27,
+        min_value=0,
+        max_value=75,
+        max_distance_km=600,
+        curve_factor=3.5,
+        seasonal_variation=0.05,
+        value_suffix="%",
+        description="Welsh speakers percentage (highest in North/West Wales, decreases with distance)",
+    ),
+}
 
 NUTS_LEVELS = {
     "NUTS1": {
         "geojson_file": "NUTS1.geojson",
-        "output_file": "nuts1-population.json",
         "id_field": "nuts118cd",
         "name_field": "nuts118nm",
-        "min_population": 100,
-        "max_population": 1000,
     },
     "NUTS2": {
         "geojson_file": "NUTS2.geojson",
-        "output_file": "nuts2-population.json",
         "id_field": "nuts218cd",
         "name_field": "nuts218nm",
-        "min_population": 100,
-        "max_population": 1000,
     },
     "NUTS3": {
         "geojson_file": "NUTS3.geojson",
-        "output_file": "nuts3-population.json",
         "id_field": "nuts318cd",
         "name_field": "nuts318nm",
-        "min_population": 100,
-        "max_population": 1000,
     },
 }
+
+
+def generate_monthly_dates(start: datetime, end: datetime) -> list[str]:
+    """Generate a list of monthly date strings in YYYY-MM format."""
+    dates = []
+    current = start
+    while current <= end:
+        dates.append(current.strftime("%Y-%m"))
+        # Move to next month
+        if current.month == 12:
+            current = datetime(current.year + 1, 1, 1)
+        else:
+            current = datetime(current.year, current.month + 1, 1)
+    return dates
 
 
 def calculate_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -71,29 +122,42 @@ def calculate_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     return c * r
 
 
-def calculate_affluence(distance_km: float, min_val: int, max_val: int) -> int:
+def calculate_base_value(distance_km: float, scenario: ScenarioConfig) -> float:
     """
-    Calculate affluence value based on distance from London.
-    Closer to London = higher affluence.
+    Calculate base value based on distance from origin point.
+    Closer to origin = higher value.
     """
-    # Maximum distance to consider (approximately Scotland)
-    max_distance = 800
-
     # Normalize distance to 0-1 range (inverted so closer = higher)
-    normalized = 1 - min(distance_km / max_distance, 1)
+    normalized = 1 - min(distance_km / scenario["max_distance_km"], 1)
 
     # Apply exponential curve to make the falloff more dramatic
-    # This creates a steeper decline as you move away from London
-    curve_factor = 2.5
-    adjusted = normalized**curve_factor
+    adjusted = normalized ** scenario["curve_factor"]
 
-    # Map to population range
-    value = min_val + (max_val - min_val) * adjusted
+    # Map to value range
+    value = (
+        scenario["min_value"]
+        + (scenario["max_value"] - scenario["min_value"]) * adjusted
+    )
 
-    # Add some randomness (±10%)
-    variation = random.uniform(0.9, 1.1)
+    return value
 
-    return int(value * variation)
+
+def calculate_temporal_variation(
+    month: int, base_value: float, scenario: ScenarioConfig
+) -> int:
+    """
+    Add temporal variation to base value.
+    Creates seasonal trends with peak in summer months.
+    """
+    # Seasonal variation (peaks in July/August, low in January)
+    seasonal_factor = 1 + scenario["seasonal_variation"] * math.sin(
+        (month - 1) * math.pi / 6
+    )
+
+    # Add some randomness (±5%)
+    noise = random.uniform(0.95, 1.05)
+
+    return int(base_value * seasonal_factor * noise)
 
 
 def load_geojson(filepath: Path) -> dict:
@@ -102,35 +166,38 @@ def load_geojson(filepath: Path) -> dict:
         return json.load(f)
 
 
-def generate_population_data(geojson: dict, config: dict) -> list[dict]:
-    """Generate population data based on distance from London."""
+def generate_scenario_data(
+    geojson: dict, nuts_config: dict, scenario: ScenarioConfig
+) -> list[dict]:
+    """Generate timeseries data for a specific scenario."""
     features = geojson.get("features", [])
+    dates = generate_monthly_dates(START_DATE, END_DATE)
     data = []
 
     for feature in features:
         properties = feature.get("properties", {})
-        area_id = properties.get(config["id_field"])
-        area_name = properties.get(config["name_field"])
+        area_id = properties.get(nuts_config["id_field"])
+        area_name = properties.get(nuts_config["name_field"])
         lat = properties.get("lat")
         lon = properties.get("long")
 
         if area_id and lat is not None and lon is not None:
-            # Calculate distance from London
-            distance = calculate_distance(LONDON_LAT, LONDON_LON, lat, lon)
-
-            # Generate population value based on distance
-            population = calculate_affluence(
-                distance, config["min_population"], config["max_population"]
+            # Calculate distance from scenario origin
+            distance = calculate_distance(
+                scenario["origin_lat"], scenario["origin_lon"], lat, lon
             )
 
-            data.append(
-                {
-                    "id": area_id,
-                    "name": area_name,
-                    "population": population,
-                    "distance_from_london_km": round(distance, 1),
-                }
-            )
+            # Calculate base value for this scenario
+            base_value = calculate_base_value(distance, scenario)
+
+            # Generate timeseries data for this area
+            timeseries = []
+            for i, date in enumerate(dates):
+                month_num = (i % 12) + 1
+                value = calculate_temporal_variation(month_num, base_value, scenario)
+                timeseries.append({"date": date, "value": value})
+
+            data.append({"id": area_id, "name": area_name, "timeseries": timeseries})
 
     return data
 
@@ -142,44 +209,61 @@ def save_json(data: list[dict], filepath: Path) -> None:
 
 
 def main():
-    """Main function to generate all NUTS population data."""
-    print("Generating NUTS population data based on distance from London...\n")
-    print(f"📍 London coordinates: {LONDON_LAT}, {LONDON_LON}\n")
+    """Main function to generate all NUTS timeseries data for all scenarios."""
+    dates = generate_monthly_dates(START_DATE, END_DATE)
+    num_months = len(dates)
 
-    for level, config in NUTS_LEVELS.items():
-        print(f"Processing {level}...")
+    print("Generating NUTS timeseries data for multiple scenarios...\n")
+    print(f"📅 Time period: {dates[0]} to {dates[-1]} ({num_months} months)")
+    print(f"📊 Scenarios: {', '.join(SCENARIOS.keys())}\n")
 
-        # Load GeoJSON
-        geojson_path = DATA_DIR / config["geojson_file"]
-        if not geojson_path.exists():
-            print(f"  ❌ GeoJSON file not found: {geojson_path}")
-            continue
+    for scenario_name, scenario in SCENARIOS.items():
+        print(f"{'=' * 60}")
+        print(f"Scenario: {scenario_name.upper()}")
+        print(f"Description: {scenario['description']}")
+        print(f"📍 Origin: ({scenario['origin_lat']}, {scenario['origin_lon']})")
+        print(f"{'=' * 60}\n")
 
-        geojson = load_geojson(geojson_path)
-        num_features = len(geojson.get("features", []))
-        print(f"  📍 Found {num_features} areas")
+        for level, nuts_config in NUTS_LEVELS.items():
+            print(f"  Processing {level}...")
 
-        # Generate population data
-        population_data = generate_population_data(geojson, config)
+            # Load GeoJSON
+            geojson_path = DATA_DIR / nuts_config["geojson_file"]
+            if not geojson_path.exists():
+                print(f"    ❌ GeoJSON file not found: {geojson_path}")
+                continue
 
-        # Calculate statistics
-        if population_data:
-            populations = [d["population"] for d in population_data]
-            distances = [d["distance_from_london_km"] for d in population_data]
-            print(f"  📊 Population range: {min(populations)} - {max(populations)}")
-            print(
-                f"  📏 Distance range: {min(distances):.1f}km - {max(distances):.1f}km"
-            )
+            geojson = load_geojson(geojson_path)
+            num_features = len(geojson.get("features", []))
+            print(f"    📍 Found {num_features} areas")
 
-        # Save to file
-        output_path = OUTPUT_DIR / config["output_file"]
-        save_json(population_data, output_path)
-        print(f"  ✅ Saved {len(population_data)} records to {output_path.name}")
+            # Generate scenario data
+            scenario_data = generate_scenario_data(geojson, nuts_config, scenario)
+
+            # Calculate statistics
+            if scenario_data:
+                all_values = [
+                    point["value"]
+                    for area in scenario_data
+                    for point in area["timeseries"]
+                ]
+                suffix = scenario["value_suffix"]
+                print(
+                    f"    📊 Value range: {min(all_values)}{suffix} - {max(all_values)}{suffix}"
+                )
+                print(
+                    f"    🔢 Total data points: {len(scenario_data)} areas × {num_months} months = {len(all_values):,}"
+                )
+
+            # Save to file with scenario name
+            output_filename = f"{level.lower()}-{scenario_name}.json"
+            output_path = OUTPUT_DIR / output_filename
+            save_json(scenario_data, output_path)
+            print(f"    ✅ Saved to {output_filename}")
+
         print()
 
-    print(
-        "✨ Done! All NUTS population data generated with London-centric distribution."
-    )
+    print("✨ Done! All NUTS timeseries data generated for all scenarios.")
 
 
 if __name__ == "__main__":

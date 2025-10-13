@@ -22,6 +22,7 @@
 		series: any[];
 		config?: ChoroplethConfig;
 		onHover?: (value: number | null) => void;
+		formatValue?: (value: number) => string;
 	}
 
 	interface ProcessedSeriesItem {
@@ -29,13 +30,19 @@
 		value: number;
 	}
 
-	let { geojson, series, config = {}, onHover }: ChoroplethProps = $props();
+	let {
+		geojson,
+		series,
+		config = {},
+		onHover,
+		formatValue = (value: number) => value.toLocaleString()
+	}: ChoroplethProps = $props();
 
 	const cfg = $derived({
 		geojsonIdField: config.geojsonIdField ?? 'LAD24CD',
 		geojsonNameField: config.geojsonNameField ?? 'LAD24NM',
 		seriesIdField: config.seriesIdField ?? 'lad_code',
-		seriesValueField: config.seriesValueField ?? 'population',
+		seriesValueField: config.seriesValueField ?? 'affluence',
 		colorScheme: config.colorScheme ?? schemeBlues[9],
 		projection: config.projection ?? (geoMercator as unknown as () => GeoProjection),
 		height: config.height ?? 'h-[800px]',
@@ -133,7 +140,7 @@
 									</div>
 									{#if d?.value !== undefined}
 										<span class="text-foreground flex-shrink-0 font-mono font-medium tabular-nums">
-											{d.value.toLocaleString()}
+											{formatValue(d.value)}
 										</span>
 									{/if}
 								</div>

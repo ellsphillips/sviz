@@ -29,7 +29,7 @@ export function computeBreakpointsWithColors(
 	config: ChoroplethBreaksConfig = {}
 ): ChoroplethBreaksResult {
 	const {
-		valueField = 'population',
+		valueField = 'affluence',
 		numBreaks = 5,
 		customLabels,
 		labelFormatter = (value: number) => value.toLocaleString(),
@@ -82,7 +82,7 @@ export function computeBreakpoints(
 
 export function createQuantileColorScale(
 	series: SeriesData[],
-	valueField: string = 'population',
+	valueField: string = 'affluence',
 	colorRange: string[]
 ) {
 	const values = series

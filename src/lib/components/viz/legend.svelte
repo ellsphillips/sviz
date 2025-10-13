@@ -14,6 +14,8 @@
 		marker?: number | null;
 		showMarker?: boolean;
 		class?: string;
+		formatValue?: (value: number) => string;
+		tickLabels?: 'none' | 'extents' | 'all';
 	}
 
 	let {
@@ -28,7 +30,9 @@
 		],
 		marker = null,
 		showMarker = true,
-		class: className
+		class: className,
+		formatValue = (value: number) => value.toLocaleString(),
+		tickLabels = 'all'
 	}: Props = $props();
 </script>
 
@@ -70,12 +74,17 @@
 
 		{#snippet axis()}
 			{@const allTicks = [...data.map((d) => d.start), data[data.length - 1].end]}
-			<Axis placement="bottom" tickLength={0} ticks={allTicks}>
+			{@const uniqueTicks = [...new Set(allTicks)]}
+			<Axis placement="bottom" tickLength={0} ticks={uniqueTicks} format={formatValue}>
 				{#snippet tickLabel({ props, index })}
 					{@const isFirst = index === 0}
-					{@const isLast = index === allTicks.length - 1}
+					{@const isLast = index === uniqueTicks.length - 1}
 					{@const textAnchor = isFirst ? 'start' : isLast ? 'end' : 'middle'}
-					<Text {...props} {textAnchor} y={+props.y! + 6} />
+					{@const shouldShow =
+						tickLabels === 'all' || (tickLabels === 'extents' && (isFirst || isLast))}
+					{#if shouldShow}
+						<Text {...props} {textAnchor} y={+props.y! + 6} />
+					{/if}
 				{/snippet}
 			</Axis>
 		{/snippet}
