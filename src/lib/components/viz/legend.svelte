@@ -1,8 +1,8 @@
 <script lang="ts">
+	import * as ChartUI from '$lib/components/ui/chart/index.js';
 	import { cn } from '$lib/utils/cn';
-	import { Axis, BarChart, Text, Polygon, Bar, Layer, Group } from 'layerchart';
+	import { Axis, Bar, BarChart, Group, Layer, Polygon, Text } from 'layerchart';
 	import { quadOut } from 'svelte/easing';
-	import * as Chart from '$lib/components/ui/chart/index.js';
 
 	interface Props {
 		data: {
@@ -10,8 +10,9 @@
 			start: number;
 			end: number;
 		}[];
-		colours?: string[];
+		colours?: readonly string[];
 		marker?: number | null;
+		showMarker?: boolean;
 		class?: string;
 	}
 
@@ -26,6 +27,7 @@
 			'var(--color-blue-500)'
 		],
 		marker = null,
+		showMarker = true,
 		class: className
 	}: Props = $props();
 </script>
@@ -66,23 +68,27 @@
 			{/each}
 		{/snippet}
 
-		{#snippet axis({ context })}
-			<Axis placement="bottom" tickLength={0} ticks={data.map((d) => d.start)}>
-				{#snippet tickLabel({ props })}
-					<Text {...props} textAnchor={props.value === context.xDomain[1] ? 'end' : 'start'} />
+		{#snippet axis()}
+			{@const allTicks = [...data.map((d) => d.start), data[data.length - 1].end]}
+			<Axis placement="bottom" tickLength={0} ticks={allTicks}>
+				{#snippet tickLabel({ props, index })}
+					{@const isFirst = index === 0}
+					{@const isLast = index === allTicks.length - 1}
+					{@const textAnchor = isFirst ? 'start' : isLast ? 'end' : 'middle'}
+					<Text {...props} {textAnchor} y={+props.y! + 6} />
 				{/snippet}
 			</Axis>
 		{/snippet}
 
 		{#snippet aboveMarks({ context })}
-			{#if marker}
+			{#if marker !== null}
 				<Layer type="svg">
 					<Group
 						x={context.xScale(marker)}
 						y={-1}
 						motion={{
 							type: 'tween',
-							duration: 100,
+							duration: 50,
 							easing: quadOut
 						}}
 					>
@@ -97,7 +103,8 @@
 								{ x: -size / 8, y: size / 3 }
 							]}
 							cornerRadius={4}
-							class="fill-white stroke-black stroke-1 dark:fill-white dark:stroke-black"
+							class="fill-white stroke-black stroke-1 transition-opacity duration-100 dark:fill-white dark:stroke-black"
+							style="opacity: {showMarker ? 1 : 0}"
 						/>
 					</Group>
 				</Layer>
@@ -105,7 +112,7 @@
 		{/snippet}
 
 		{#snippet tooltip({ context })}
-			<Chart.Tooltip label={context.tooltip.data?.label} />
+			<ChartUI.Tooltip label={context.tooltip.data?.label} />
 		{/snippet}
 	</BarChart>
 </div>
