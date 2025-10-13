@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Button from '$lib/components/ui/button/button.svelte';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import * as Chart from '$lib/components/ui/chart/index.js';
+	import * as Select from '$lib/components/ui/select/index.js';
 	import Choropleth from '$lib/components/viz/choropleth.svelte';
 	import Legend from '$lib/components/viz/legend.svelte';
 	import { computeBreakpointsWithColors } from '$lib/utils/choropleth.js';
@@ -9,45 +9,45 @@
 
 	let { data } = $props();
 
-	// Compute natural breakpoints and colors from the series data
-	const { breaks, colors } = computeBreakpointsWithColors(data.series, {
-		valueField: 'population',
-		numBreaks: 6, // Match the original number of breaks
-		customLabels: [
-			'Severely deprived',
-			'Deprived',
-			'Normal',
-			'Moderately affluent',
-			'Affluent',
-			'Greatly affluent'
-		],
-		colorScheme: schemeYlGnBu[6] // Ensure we have 6 colors
+	type GeographicLevel = 'NUTS1' | 'NUTS2' | 'NUTS3';
+
+	let selectedLevel = $state<GeographicLevel>('NUTS1');
+
+	const selectedData = $derived(
+		{
+			NUTS1: { geojson: data.geojsonNUTS1, series: data.seriesNUTS1 },
+			NUTS2: { geojson: data.geojsonNUTS2, series: data.seriesNUTS2 },
+			NUTS3: { geojson: data.geojsonNUTS3, series: data.seriesNUTS3 }
+		}[selectedLevel]
+	);
+
+	const fieldConfig = $derived({
+		geojsonIdField: `nuts${selectedLevel.slice(-1)}18cd`,
+		geojsonNameField: `nuts${selectedLevel.slice(-1)}18nm`,
+		seriesIdField: 'id'
 	});
 
-	// State for hover interactions
+	const { breaks, colors } = $derived(
+		computeBreakpointsWithColors(selectedData.series, {
+			valueField: 'population',
+			numBreaks: 6,
+			customLabels: [
+				'Severely deprived',
+				'Deprived',
+				'Normal',
+				'Moderately affluent',
+				'Affluent',
+				'Greatly affluent'
+			],
+			colorScheme: schemeYlGnBu[6]
+		})
+	);
+
 	let hoveredValue = $state<number | null>(null);
 	let isHovering = $state(false);
 
-	// Always provide a marker value, but control visibility separately
-	let manualMarker = $state(breaks[Math.floor(breaks.length / 2)]?.end - breaks.length || 0);
-	const marker = $derived(hoveredValue ?? manualMarker);
+	const marker = $derived(hoveredValue ?? 0);
 	const showMarker = $derived(isHovering);
-
-	function generateRandomLegendNumber() {
-		const min = breaks[0].start;
-		const max = breaks[breaks.length - 1].end;
-		manualMarker = Math.floor(Math.random() * (max - min + 1)) + min;
-		hoveredValue = manualMarker;
-		// Temporarily show the manual marker
-		isHovering = true;
-		// Hide it after a delay
-		setTimeout(() => {
-			if (hoveredValue === manualMarker) {
-				isHovering = false;
-				hoveredValue = null;
-			}
-		}, 2000);
-	}
 
 	function handleHover(value: number | null) {
 		hoveredValue = value;
@@ -66,18 +66,29 @@
 		</div>
 	</Card.Header>
 	<Card.Content class="px-2 sm:p-6">
-		<Button class="my-4 cursor-pointer" onclick={() => generateRandomLegendNumber()}>
-			Randomise
-		</Button>
+		<div class="flex items-center gap-2">
+			<label for="geographic-level" class="text-sm font-medium">Geographic Level:</label>
+			<Select.Root
+				type="single"
+				onValueChange={(value: string | undefined) => {
+					if (value) selectedLevel = value as GeographicLevel;
+				}}
+			>
+				<Select.Trigger class="w-[280px]">{selectedLevel}</Select.Trigger>
+				<Select.Content>
+					<Select.Item value="NUTS1">NUTS 1</Select.Item>
+					<Select.Item value="NUTS2">NUTS 2</Select.Item>
+					<Select.Item value="NUTS3">NUTS 3</Select.Item>
+				</Select.Content>
+			</Select.Root>
+		</div>
 
 		<Chart.Container config={{}} class="flex aspect-auto w-full flex-col">
 			<Choropleth
-				geojson={data.geojson}
-				series={data.series}
+				geojson={selectedData.geojson}
+				series={selectedData.series}
 				config={{
-					geojsonIdField: 'LAD24CD',
-					geojsonNameField: 'LAD24NM',
-					seriesIdField: 'lad_code',
+					...fieldConfig,
 					seriesValueField: 'population',
 					colorScheme: colors
 				}}

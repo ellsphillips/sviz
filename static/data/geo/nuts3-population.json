@@ -1,0 +1,1076 @@
+[
+  {
+    "id": "UKC11",
+    "name": "Hartlepool and Stockton-on-Tees",
+    "population": 339,
+    "distance_from_london_km": 351.2
+  },
+  {
+    "id": "UKC12",
+    "name": "South Teesside",
+    "population": 328,
+    "distance_from_london_km": 345.8
+  },
+  {
+    "id": "UKC13",
+    "name": "Darlington",
+    "population": 321,
+    "distance_from_london_km": 348.9
+  },
+  {
+    "id": "UKC14",
+    "name": "Durham CC",
+    "population": 271,
+    "distance_from_london_km": 369.7
+  },
+  {
+    "id": "UKC21",
+    "name": "Northumberland",
+    "population": 232,
+    "distance_from_london_km": 439.5
+  },
+  {
+    "id": "UKC22",
+    "name": "Tyneside",
+    "population": 247,
+    "distance_from_london_km": 393.6
+  },
+  {
+    "id": "UKC23",
+    "name": "Sunderland",
+    "population": 271,
+    "distance_from_london_km": 381.8
+  },
+  {
+    "id": "UKD11",
+    "name": "West Cumbria",
+    "population": 291,
+    "distance_from_london_km": 393.9
+  },
+  {
+    "id": "UKD12",
+    "name": "East Cumbria",
+    "population": 279,
+    "distance_from_london_km": 387.8
+  },
+  {
+    "id": "UKD33",
+    "name": "Manchester",
+    "population": 448,
+    "distance_from_london_km": 255.8
+  },
+  {
+    "id": "UKD34",
+    "name": "Greater Manchester South West",
+    "population": 455,
+    "distance_from_london_km": 258.4
+  },
+  {
+    "id": "UKD35",
+    "name": "Greater Manchester South East",
+    "population": 486,
+    "distance_from_london_km": 248.3
+  },
+  {
+    "id": "UKD36",
+    "name": "Greater Manchester North West",
+    "population": 439,
+    "distance_from_london_km": 273.6
+  },
+  {
+    "id": "UKD37",
+    "name": "Greater Manchester North East",
+    "population": 405,
+    "distance_from_london_km": 265.3
+  },
+  {
+    "id": "UKD41",
+    "name": "Blackburn with Darwen",
+    "population": 361,
+    "distance_from_london_km": 285.6
+  },
+  {
+    "id": "UKD42",
+    "name": "Blackpool",
+    "population": 341,
+    "distance_from_london_km": 317.3
+  },
+  {
+    "id": "UKD44",
+    "name": "Lancaster and Wyre",
+    "population": 329,
+    "distance_from_london_km": 323.9
+  },
+  {
+    "id": "UKD45",
+    "name": "Mid Lancashire",
+    "population": 352,
+    "distance_from_london_km": 302.5
+  },
+  {
+    "id": "UKD46",
+    "name": "East Lancashire",
+    "population": 433,
+    "distance_from_london_km": 285.4
+  },
+  {
+    "id": "UKD47",
+    "name": "Chorley and West Lancashire",
+    "population": 423,
+    "distance_from_london_km": 289.0
+  },
+  {
+    "id": "UKD61",
+    "name": "Warrington",
+    "population": 419,
+    "distance_from_london_km": 260.8
+  },
+  {
+    "id": "UKD62",
+    "name": "Cheshire East",
+    "population": 500,
+    "distance_from_london_km": 230.1
+  },
+  {
+    "id": "UKD63",
+    "name": "Cheshire West and Chester",
+    "population": 447,
+    "distance_from_london_km": 247.1
+  },
+  {
+    "id": "UKD71",
+    "name": "East Merseyside",
+    "population": 453,
+    "distance_from_london_km": 272.0
+  },
+  {
+    "id": "UKD72",
+    "name": "Liverpool",
+    "population": 407,
+    "distance_from_london_km": 276.8
+  },
+  {
+    "id": "UKD73",
+    "name": "Sefton",
+    "population": 378,
+    "distance_from_london_km": 286.4
+  },
+  {
+    "id": "UKD74",
+    "name": "Wirral",
+    "population": 385,
+    "distance_from_london_km": 280.7
+  },
+  {
+    "id": "UKE11",
+    "name": "Kingston upon Hull, City of",
+    "population": 452,
+    "distance_from_london_km": 253.5
+  },
+  {
+    "id": "UKE12",
+    "name": "East Riding of Yorkshire",
+    "population": 405,
+    "distance_from_london_km": 266.9
+  },
+  {
+    "id": "UKE13",
+    "name": "North and North East Lincolnshire",
+    "population": 489,
+    "distance_from_london_km": 232.7
+  },
+  {
+    "id": "UKE21",
+    "name": "York",
+    "population": 438,
+    "distance_from_london_km": 280.1
+  },
+  {
+    "id": "UKE22",
+    "name": "North Yorkshire CC",
+    "population": 368,
+    "distance_from_london_km": 301.3
+  },
+  {
+    "id": "UKE31",
+    "name": "Barnsley, Doncaster and Rotherham",
+    "population": 458,
+    "distance_from_london_km": 230.0
+  },
+  {
+    "id": "UKE32",
+    "name": "Sheffield",
+    "population": 536,
+    "distance_from_london_km": 228.6
+  },
+  {
+    "id": "UKE41",
+    "name": "Bradford",
+    "population": 404,
+    "distance_from_london_km": 282.2
+  },
+  {
+    "id": "UKE42",
+    "name": "Leeds",
+    "population": 384,
+    "distance_from_london_km": 271.7
+  },
+  {
+    "id": "UKE44",
+    "name": "Calderdale and Kirklees",
+    "population": 392,
+    "distance_from_london_km": 263.5
+  },
+  {
+    "id": "UKE45",
+    "name": "Wakefield",
+    "population": 413,
+    "distance_from_london_km": 252.6
+  },
+  {
+    "id": "UKF11",
+    "name": "Derby",
+    "population": 596,
+    "distance_from_london_km": 177.1
+  },
+  {
+    "id": "UKF12",
+    "name": "East Derbyshire",
+    "population": 560,
+    "distance_from_london_km": 204.9
+  },
+  {
+    "id": "UKF13",
+    "name": "South and West Derbyshire",
+    "population": 531,
+    "distance_from_london_km": 199.1
+  },
+  {
+    "id": "UKF14",
+    "name": "Nottingham",
+    "population": 538,
+    "distance_from_london_km": 172.9
+  },
+  {
+    "id": "UKF15",
+    "name": "North Nottinghamshire",
+    "population": 530,
+    "distance_from_london_km": 197.2
+  },
+  {
+    "id": "UKF16",
+    "name": "South Nottinghamshire",
+    "population": 656,
+    "distance_from_london_km": 169.1
+  },
+  {
+    "id": "UKF21",
+    "name": "Leicester",
+    "population": 661,
+    "distance_from_london_km": 139.2
+  },
+  {
+    "id": "UKF22",
+    "name": "Leicestershire CC and Rutland",
+    "population": 725,
+    "distance_from_london_km": 136.7
+  },
+  {
+    "id": "UKF24",
+    "name": "West Northamptonshire",
+    "population": 800,
+    "distance_from_london_km": 99.3
+  },
+  {
+    "id": "UKF25",
+    "name": "North Northamptonshire",
+    "population": 658,
+    "distance_from_london_km": 106.2
+  },
+  {
+    "id": "UKF30",
+    "name": "Lincolnshire",
+    "population": 600,
+    "distance_from_london_km": 180.3
+  },
+  {
+    "id": "UKG11",
+    "name": "Herefordshire, County of",
+    "population": 597,
+    "distance_from_london_km": 179.6
+  },
+  {
+    "id": "UKG12",
+    "name": "Worcestershire",
+    "population": 633,
+    "distance_from_london_km": 153.2
+  },
+  {
+    "id": "UKG13",
+    "name": "Warwickshire",
+    "population": 676,
+    "distance_from_london_km": 115.6
+  },
+  {
+    "id": "UKG21",
+    "name": "Telford and Wrekin",
+    "population": 550,
+    "distance_from_london_km": 201.7
+  },
+  {
+    "id": "UKG22",
+    "name": "Shropshire CC",
+    "population": 482,
+    "distance_from_london_km": 208.3
+  },
+  {
+    "id": "UKG23",
+    "name": "Stoke-on-Trent",
+    "population": 511,
+    "distance_from_london_km": 211.3
+  },
+  {
+    "id": "UKG24",
+    "name": "Staffordshire CC",
+    "population": 539,
+    "distance_from_london_km": 196.5
+  },
+  {
+    "id": "UKG31",
+    "name": "Birmingham",
+    "population": 683,
+    "distance_from_london_km": 154.3
+  },
+  {
+    "id": "UKG32",
+    "name": "Solihull",
+    "population": 700,
+    "distance_from_london_km": 142.2
+  },
+  {
+    "id": "UKG33",
+    "name": "Coventry",
+    "population": 641,
+    "distance_from_london_km": 132.0
+  },
+  {
+    "id": "UKG36",
+    "name": "Dudley",
+    "population": 603,
+    "distance_from_london_km": 165.9
+  },
+  {
+    "id": "UKG37",
+    "name": "Sandwell",
+    "population": 570,
+    "distance_from_london_km": 162.8
+  },
+  {
+    "id": "UKG38",
+    "name": "Walsall",
+    "population": 648,
+    "distance_from_london_km": 168.1
+  },
+  {
+    "id": "UKG39",
+    "name": "Wolverhampton",
+    "population": 628,
+    "distance_from_london_km": 175.0
+  },
+  {
+    "id": "UKH11",
+    "name": "Peterborough",
+    "population": 665,
+    "distance_from_london_km": 122.6
+  },
+  {
+    "id": "UKH12",
+    "name": "Cambridgeshire CC",
+    "population": 775,
+    "distance_from_london_km": 95.7
+  },
+  {
+    "id": "UKH14",
+    "name": "Suffolk",
+    "population": 700,
+    "distance_from_london_km": 126.2
+  },
+  {
+    "id": "UKH15",
+    "name": "Norwich and East Norfolk",
+    "population": 551,
+    "distance_from_london_km": 171.4
+  },
+  {
+    "id": "UKH16",
+    "name": "North and West Norfolk",
+    "population": 674,
+    "distance_from_london_km": 147.5
+  },
+  {
+    "id": "UKH17",
+    "name": "Breckland and South Norfolk",
+    "population": 634,
+    "distance_from_london_km": 152.8
+  },
+  {
+    "id": "UKH21",
+    "name": "Luton",
+    "population": 926,
+    "distance_from_london_km": 45.3
+  },
+  {
+    "id": "UKH23",
+    "name": "Hertfordshire",
+    "population": 908,
+    "distance_from_london_km": 35.5
+  },
+  {
+    "id": "UKH24",
+    "name": "Bedford",
+    "population": 714,
+    "distance_from_london_km": 79.2
+  },
+  {
+    "id": "UKH25",
+    "name": "Central Bedfordshire",
+    "population": 816,
+    "distance_from_london_km": 57.8
+  },
+  {
+    "id": "UKH31",
+    "name": "Southend-on-Sea",
+    "population": 735,
+    "distance_from_london_km": 70.7
+  },
+  {
+    "id": "UKH32",
+    "name": "Thurrock",
+    "population": 954,
+    "distance_from_london_km": 44.7
+  },
+  {
+    "id": "UKH34",
+    "name": "Essex Haven Gateway",
+    "population": 821,
+    "distance_from_london_km": 91.8
+  },
+  {
+    "id": "UKH35",
+    "name": "West Essex",
+    "population": 899,
+    "distance_from_london_km": 58.8
+  },
+  {
+    "id": "UKH36",
+    "name": "Heart of Essex",
+    "population": 800,
+    "distance_from_london_km": 63.4
+  },
+  {
+    "id": "UKH37",
+    "name": "Essex Thames Gateway",
+    "population": 761,
+    "distance_from_london_km": 62.0
+  },
+  {
+    "id": "UKI31",
+    "name": "Camden and City of London",
+    "population": 1040,
+    "distance_from_london_km": 11.8
+  },
+  {
+    "id": "UKI32",
+    "name": "Westminster",
+    "population": 1055,
+    "distance_from_london_km": 11.1
+  },
+  {
+    "id": "UKI33",
+    "name": "Kensington & Chelsea and Hammersmith & Fulham",
+    "population": 898,
+    "distance_from_london_km": 7.4
+  },
+  {
+    "id": "UKI34",
+    "name": "Wandsworth",
+    "population": 973,
+    "distance_from_london_km": 8.7
+  },
+  {
+    "id": "UKI41",
+    "name": "Hackney and Newham",
+    "population": 854,
+    "distance_from_london_km": 23.7
+  },
+  {
+    "id": "UKI42",
+    "name": "Tower Hamlets",
+    "population": 996,
+    "distance_from_london_km": 19.1
+  },
+  {
+    "id": "UKI43",
+    "name": "Haringey and Islington",
+    "population": 1005,
+    "distance_from_london_km": 16.4
+  },
+  {
+    "id": "UKI44",
+    "name": "Lewisham and Southwark",
+    "population": 876,
+    "distance_from_london_km": 19.2
+  },
+  {
+    "id": "UKI45",
+    "name": "Lambeth",
+    "population": 956,
+    "distance_from_london_km": 13.9
+  },
+  {
+    "id": "UKI51",
+    "name": "Bexley and Greenwich",
+    "population": 929,
+    "distance_from_london_km": 29.0
+  },
+  {
+    "id": "UKI52",
+    "name": "Barking & Dagenham and Havering",
+    "population": 859,
+    "distance_from_london_km": 36.2
+  },
+  {
+    "id": "UKI53",
+    "name": "Redbridge and Waltham Forest",
+    "population": 994,
+    "distance_from_london_km": 27.0
+  },
+  {
+    "id": "UKI54",
+    "name": "Enfield",
+    "population": 920,
+    "distance_from_london_km": 23.7
+  },
+  {
+    "id": "UKI61",
+    "name": "Bromley",
+    "population": 871,
+    "distance_from_london_km": 27.5
+  },
+  {
+    "id": "UKI62",
+    "name": "Croydon",
+    "population": 948,
+    "distance_from_london_km": 21.2
+  },
+  {
+    "id": "UKI63",
+    "name": "Merton, Kingston upon Thames and Sutton",
+    "population": 1006,
+    "distance_from_london_km": 13.5
+  },
+  {
+    "id": "UKI71",
+    "name": "Barnet",
+    "population": 901,
+    "distance_from_london_km": 14.9
+  },
+  {
+    "id": "UKI72",
+    "name": "Brent",
+    "population": 939,
+    "distance_from_london_km": 8.6
+  },
+  {
+    "id": "UKI73",
+    "name": "Ealing",
+    "population": 1087,
+    "distance_from_london_km": 3.8
+  },
+  {
+    "id": "UKI74",
+    "name": "Harrow and Hillingdon",
+    "population": 996,
+    "distance_from_london_km": 11.6
+  },
+  {
+    "id": "UKI75",
+    "name": "Hounslow and Richmond upon Thames",
+    "population": 968,
+    "distance_from_london_km": 7.1
+  },
+  {
+    "id": "UKJ11",
+    "name": "Berkshire",
+    "population": 864,
+    "distance_from_london_km": 51.8
+  },
+  {
+    "id": "UKJ12",
+    "name": "Milton Keynes",
+    "population": 751,
+    "distance_from_london_km": 71.2
+  },
+  {
+    "id": "UKJ13",
+    "name": "Buckinghamshire CC",
+    "population": 827,
+    "distance_from_london_km": 46.2
+  },
+  {
+    "id": "UKJ14",
+    "name": "Oxfordshire",
+    "population": 778,
+    "distance_from_london_km": 74.6
+  },
+  {
+    "id": "UKJ21",
+    "name": "Brighton and Hove",
+    "population": 824,
+    "distance_from_london_km": 72.4
+  },
+  {
+    "id": "UKJ22",
+    "name": "East Sussex CC",
+    "population": 757,
+    "distance_from_london_km": 76.0
+  },
+  {
+    "id": "UKJ25",
+    "name": "West Surrey",
+    "population": 864,
+    "distance_from_london_km": 31.0
+  },
+  {
+    "id": "UKJ26",
+    "name": "East Surrey",
+    "population": 840,
+    "distance_from_london_km": 29.4
+  },
+  {
+    "id": "UKJ27",
+    "name": "West Sussex (South West)",
+    "population": 840,
+    "distance_from_london_km": 68.9
+  },
+  {
+    "id": "UKJ28",
+    "name": "West Sussex (North East)",
+    "population": 811,
+    "distance_from_london_km": 53.0
+  },
+  {
+    "id": "UKJ31",
+    "name": "Portsmouth",
+    "population": 637,
+    "distance_from_london_km": 172.6
+  },
+  {
+    "id": "UKJ32",
+    "name": "Southampton",
+    "population": 800,
+    "distance_from_london_km": 98.9
+  },
+  {
+    "id": "UKJ34",
+    "name": "Isle of Wight",
+    "population": 648,
+    "distance_from_london_km": 115.8
+  },
+  {
+    "id": "UKJ35",
+    "name": "South Hampshire",
+    "population": 559,
+    "distance_from_london_km": 172.6
+  },
+  {
+    "id": "UKJ36",
+    "name": "Central Hampshire",
+    "population": 809,
+    "distance_from_london_km": 83.6
+  },
+  {
+    "id": "UKJ37",
+    "name": "North Hampshire",
+    "population": 792,
+    "distance_from_london_km": 60.2
+  },
+  {
+    "id": "UKJ41",
+    "name": "Medway",
+    "population": 777,
+    "distance_from_london_km": 60.7
+  },
+  {
+    "id": "UKJ43",
+    "name": "Kent Thames Gateway",
+    "population": 866,
+    "distance_from_london_km": 77.8
+  },
+  {
+    "id": "UKJ44",
+    "name": "East Kent",
+    "population": 729,
+    "distance_from_london_km": 111.3
+  },
+  {
+    "id": "UKJ45",
+    "name": "Mid Kent",
+    "population": 784,
+    "distance_from_london_km": 81.0
+  },
+  {
+    "id": "UKJ46",
+    "name": "West Kent",
+    "population": 920,
+    "distance_from_london_km": 48.1
+  },
+  {
+    "id": "UKK11",
+    "name": "Bristol, City of",
+    "population": 659,
+    "distance_from_london_km": 157.0
+  },
+  {
+    "id": "UKK12",
+    "name": "Bath and North East Somerset, North Somerset and South Gloucestershire",
+    "population": 606,
+    "distance_from_london_km": 144.8
+  },
+  {
+    "id": "UKK13",
+    "name": "Gloucestershire",
+    "population": 618,
+    "distance_from_london_km": 132.3
+  },
+  {
+    "id": "UKK14",
+    "name": "Swindon",
+    "population": 736,
+    "distance_from_london_km": 99.0
+  },
+  {
+    "id": "UKK15",
+    "name": "Wiltshire",
+    "population": 702,
+    "distance_from_london_km": 113.5
+  },
+  {
+    "id": "UKK21",
+    "name": "Bournemouth and Poole",
+    "population": 653,
+    "distance_from_london_km": 139.3
+  },
+  {
+    "id": "UKK22",
+    "name": "Dorset CC",
+    "population": 631,
+    "distance_from_london_km": 165.8
+  },
+  {
+    "id": "UKK23",
+    "name": "Somerset",
+    "population": 533,
+    "distance_from_london_km": 212.8
+  },
+  {
+    "id": "UKK30",
+    "name": "Cornwall and Isles of Scilly",
+    "population": 378,
+    "distance_from_london_km": 324.6
+  },
+  {
+    "id": "UKK41",
+    "name": "Plymouth",
+    "population": 357,
+    "distance_from_london_km": 292.4
+  },
+  {
+    "id": "UKK42",
+    "name": "Torbay",
+    "population": 437,
+    "distance_from_london_km": 253.9
+  },
+  {
+    "id": "UKK43",
+    "name": "Devon CC",
+    "population": 440,
+    "distance_from_london_km": 248.6
+  },
+  {
+    "id": "UKL11",
+    "name": "Isle of Anglesey",
+    "population": 352,
+    "distance_from_london_km": 337.2
+  },
+  {
+    "id": "UKL12",
+    "name": "Gwynedd",
+    "population": 378,
+    "distance_from_london_km": 285.6
+  },
+  {
+    "id": "UKL13",
+    "name": "Conwy and Denbighshire",
+    "population": 372,
+    "distance_from_london_km": 286.4
+  },
+  {
+    "id": "UKL14",
+    "name": "South West Wales",
+    "population": 410,
+    "distance_from_london_km": 274.4
+  },
+  {
+    "id": "UKL15",
+    "name": "Central Valleys",
+    "population": 502,
+    "distance_from_london_km": 215.5
+  },
+  {
+    "id": "UKL16",
+    "name": "Gwent Valleys",
+    "population": 519,
+    "distance_from_london_km": 197.0
+  },
+  {
+    "id": "UKL17",
+    "name": "Bridgend and Neath Port Talbot",
+    "population": 453,
+    "distance_from_london_km": 234.7
+  },
+  {
+    "id": "UKL18",
+    "name": "Swansea",
+    "population": 485,
+    "distance_from_london_km": 253.4
+  },
+  {
+    "id": "UKL21",
+    "name": "Monmouthshire and Newport",
+    "population": 565,
+    "distance_from_london_km": 181.8
+  },
+  {
+    "id": "UKL22",
+    "name": "Cardiff and Vale of Glamorgan",
+    "population": 551,
+    "distance_from_london_km": 213.3
+  },
+  {
+    "id": "UKL23",
+    "name": "Flintshire and Wrexham",
+    "population": 445,
+    "distance_from_london_km": 257.0
+  },
+  {
+    "id": "UKL24",
+    "name": "Powys",
+    "population": 434,
+    "distance_from_london_km": 234.6
+  },
+  {
+    "id": "UKM50",
+    "name": "Aberdeen City and Aberdeenshire",
+    "population": 123,
+    "distance_from_london_km": 655.3
+  },
+  {
+    "id": "UKM61",
+    "name": "Caithness & Sutherland and Ross & Cromarty",
+    "population": 106,
+    "distance_from_london_km": 775.1
+  },
+  {
+    "id": "UKM62",
+    "name": "Inverness & Nairn and Moray, Badenoch & Strathspey",
+    "population": 116,
+    "distance_from_london_km": 688.4
+  },
+  {
+    "id": "UKM63",
+    "name": "Lochaber, Skye & Lochalsh, Arran & Cumbrae and Argyll & Bute",
+    "population": 116,
+    "distance_from_london_km": 684.7
+  },
+  {
+    "id": "UKM64",
+    "name": "Na h-Eileanan Siar (Western Isles)",
+    "population": 106,
+    "distance_from_london_km": 848.7
+  },
+  {
+    "id": "UKM65",
+    "name": "Orkney Islands",
+    "population": 93,
+    "distance_from_london_km": 844.7
+  },
+  {
+    "id": "UKM66",
+    "name": "Shetland Islands",
+    "population": 99,
+    "distance_from_london_km": 1004.6
+  },
+  {
+    "id": "UKM71",
+    "name": "Angus and Dundee City",
+    "population": 118,
+    "distance_from_london_km": 605.8
+  },
+  {
+    "id": "UKM72",
+    "name": "Clackmannanshire and Fife",
+    "population": 143,
+    "distance_from_london_km": 555.5
+  },
+  {
+    "id": "UKM73",
+    "name": "East Lothian and Midlothian",
+    "population": 151,
+    "distance_from_london_km": 517.7
+  },
+  {
+    "id": "UKM75",
+    "name": "Edinburgh, City of",
+    "population": 156,
+    "distance_from_london_km": 528.9
+  },
+  {
+    "id": "UKM76",
+    "name": "Falkirk",
+    "population": 163,
+    "distance_from_london_km": 550.1
+  },
+  {
+    "id": "UKM77",
+    "name": "Perth & Kinross and Stirling",
+    "population": 122,
+    "distance_from_london_km": 600.1
+  },
+  {
+    "id": "UKM78",
+    "name": "West Lothian",
+    "population": 165,
+    "distance_from_london_km": 536.1
+  },
+  {
+    "id": "UKM81",
+    "name": "East Dunbartonshire, West Dunbartonshire and Helensburgh & Lomond",
+    "population": 130,
+    "distance_from_london_km": 589.1
+  },
+  {
+    "id": "UKM82",
+    "name": "Glasgow City",
+    "population": 146,
+    "distance_from_london_km": 551.2
+  },
+  {
+    "id": "UKM83",
+    "name": "Inverclyde, East Renfrewshire and Renfrewshire",
+    "population": 159,
+    "distance_from_london_km": 556.5
+  },
+  {
+    "id": "UKM84",
+    "name": "North Lanarkshire",
+    "population": 168,
+    "distance_from_london_km": 542.5
+  },
+  {
+    "id": "UKM91",
+    "name": "Scottish Borders",
+    "population": 193,
+    "distance_from_london_km": 479.3
+  },
+  {
+    "id": "UKM92",
+    "name": "Dumfries & Galloway",
+    "population": 206,
+    "distance_from_london_km": 470.9
+  },
+  {
+    "id": "UKM93",
+    "name": "East Ayrshire and North Ayrshire mainland",
+    "population": 160,
+    "distance_from_london_km": 507.3
+  },
+  {
+    "id": "UKM94",
+    "name": "South Ayrshire",
+    "population": 165,
+    "distance_from_london_km": 508.6
+  },
+  {
+    "id": "UKM95",
+    "name": "South Lanarkshire",
+    "population": 185,
+    "distance_from_london_km": 513.1
+  },
+  {
+    "id": "UKN06",
+    "name": "Belfast",
+    "population": 173,
+    "distance_from_london_km": 509.9
+  },
+  {
+    "id": "UKN07",
+    "name": "Armagh City, Banbridge and Craigavon",
+    "population": 165,
+    "distance_from_london_km": 521.4
+  },
+  {
+    "id": "UKN08",
+    "name": "Newry, Mourne and Down",
+    "population": 194,
+    "distance_from_london_km": 487.8
+  },
+  {
+    "id": "UKN09",
+    "name": "Ards and North Down",
+    "population": 165,
+    "distance_from_london_km": 493.8
+  },
+  {
+    "id": "UKN10",
+    "name": "Derry City and Strabane",
+    "population": 130,
+    "distance_from_london_km": 600.3
+  },
+  {
+    "id": "UKN11",
+    "name": "Mid Ulster",
+    "population": 146,
+    "distance_from_london_km": 556.0
+  },
+  {
+    "id": "UKN12",
+    "name": "Causeway Coast and Glens",
+    "population": 147,
+    "distance_from_london_km": 574.7
+  },
+  {
+    "id": "UKN13",
+    "name": "Antrim and Newtownabbey",
+    "population": 149,
+    "distance_from_london_km": 529.2
+  },
+  {
+    "id": "UKN14",
+    "name": "Lisburn and Castlereagh",
+    "population": 188,
+    "distance_from_london_km": 508.3
+  },
+  {
+    "id": "UKN15",
+    "name": "Mid and East Antrim",
+    "population": 141,
+    "distance_from_london_km": 540.1
+  },
+  {
+    "id": "UKN16",
+    "name": "Fermanagh and Omagh",
+    "population": 126,
+    "distance_from_london_km": 580.5
+  }
+]
