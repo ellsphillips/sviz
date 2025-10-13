@@ -141,13 +141,14 @@
 	}
 </script>
 
-<Card.Root class="mb-4 py-4">
-	<Card.Header>
-		<Card.Title>Visualization Controls</Card.Title>
-		<Card.Description>Adjust the geographic level and time period</Card.Description>
-	</Card.Header>
-	<Card.Content class="space-y-6">
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+<div class="grid grid-cols-1 gap-6 2xl:grid-cols-[320px_1fr]">
+	<!-- Left sidebar: Controls -->
+	<Card.Root class="h-fit py-6">
+		<Card.Header>
+			<Card.Title>Visualization Controls</Card.Title>
+			<Card.Description>Adjust the geographic level and time period</Card.Description>
+		</Card.Header>
+		<Card.Content class="space-y-6">
 			<div class="space-y-2">
 				<label for="dataset-selector" class="text-sm font-medium">Dataset</label>
 				<Select.Root
@@ -183,62 +184,63 @@
 					</Select.Content>
 				</Select.Root>
 			</div>
-		</div>
 
-		<div class="space-y-2">
-			<div class="flex items-center justify-between">
-				<label for="time-slider" class="text-sm font-medium">Time Period</label>
-				<span class="font-mono text-sm font-medium">{selectedDate}</span>
-			</div>
-			<Slider.Root
-				type="single"
-				bind:value={selectedDateIndex}
-				min={0}
-				max={availableDates.length - 1}
-				step={1}
-				class="w-full"
-			/>
-			<div class="text-muted-foreground flex justify-between text-xs">
-				<span>{availableDates[0]}</span>
-				<span>{availableDates[availableDates.length - 1]}</span>
-			</div>
-		</div>
-	</Card.Content>
-</Card.Root>
-
-<Card.Root class="gap-0">
-	<Card.Header class="flex flex-col items-stretch space-y-0 border-b !p-0 sm:flex-row">
-		<div class="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
-			<Card.Title>{datasetConfig.title}</Card.Title>
-			<Card.Description>
-				{datasetConfig.description}
-			</Card.Description>
-		</div>
-	</Card.Header>
-	<Card.Content class="px-2 sm:p-6">
-		<Chart.Container config={{}} class="flex aspect-auto w-full flex-col">
-			<Choropleth
-				geojson={selectedData.geojson}
-				series={flattenedSeries}
-				config={{
-					...fieldConfig,
-					seriesValueField: datasetConfig.valueField,
-					colorScheme: colors
-				}}
-				formatValue={datasetConfig.formatValue}
-				onHover={handleHover}
-			/>
-
-			{#key selectedDataset}
-				<Legend
-					{marker}
-					{showMarker}
-					data={breaks}
-					colours={colors}
-					formatValue={datasetConfig.formatValue}
-					tickLabels="extents"
+			<div class="space-y-2">
+				<div class="flex items-center justify-between">
+					<label for="time-slider" class="text-sm font-medium">Time Period</label>
+					<span class="font-mono text-sm font-medium">{selectedDate}</span>
+				</div>
+				<Slider.Root
+					type="single"
+					bind:value={selectedDateIndex}
+					min={0}
+					max={availableDates.length - 1}
+					step={1}
+					class="w-full"
 				/>
-			{/key}
-		</Chart.Container>
-	</Card.Content>
-</Card.Root>
+				<div class="text-muted-foreground flex justify-between text-xs">
+					<span>{availableDates[0]}</span>
+					<span>{availableDates[availableDates.length - 1]}</span>
+				</div>
+			</div>
+		</Card.Content>
+	</Card.Root>
+
+	<!-- Right side: Map -->
+	<Card.Root class="gap-0">
+		<Card.Header class="flex flex-col items-stretch space-y-0 border-b !p-0 sm:flex-row">
+			<div class="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
+				<Card.Title>{datasetConfig.title}</Card.Title>
+				<Card.Description>
+					{datasetConfig.description}
+				</Card.Description>
+			</div>
+		</Card.Header>
+		<Card.Content class="px-2 sm:p-6">
+			<Chart.Container config={{}} class="flex aspect-auto w-full flex-col">
+				<Choropleth
+					geojson={selectedData.geojson}
+					series={flattenedSeries}
+					config={{
+						...fieldConfig,
+						seriesValueField: datasetConfig.valueField,
+						colorScheme: colors
+					}}
+					formatValue={datasetConfig.formatValue}
+					onHover={handleHover}
+				/>
+
+				{#key selectedDataset}
+					<Legend
+						{marker}
+						{showMarker}
+						data={breaks}
+						colours={colors}
+						formatValue={datasetConfig.formatValue}
+						tickLabels="extents"
+					/>
+				{/key}
+			</Chart.Container>
+		</Card.Content>
+	</Card.Root>
+</div>

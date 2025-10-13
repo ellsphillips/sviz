@@ -46,7 +46,9 @@
 		colorScheme: config.colorScheme ?? schemeBlues[9],
 		projection: config.projection ?? (geoMercator as unknown as () => GeoProjection),
 		height: config.height ?? 'h-[800px]',
-		strokeClass: config.strokeClass ?? 'stroke-black/15 hover:stroke-black hover:stroke-2',
+		strokeClass:
+			config.strokeClass ??
+			'stroke-black/15 hover:stroke-black hover:stroke-2 hover:cursor-pointer',
 		hoverStrokeClass: config.hoverStrokeClass ?? 'pointer-events-none fill-none stroke-black/15'
 	});
 
