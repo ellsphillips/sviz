@@ -237,7 +237,8 @@
 						data={breaks}
 						colours={colors}
 						formatValue={datasetConfig.formatValue}
-						tickLabels="extents"
+						tickLabels="all"
+						spacing="equidistant"
 					/>
 				{/key}
 			</Chart.Container>
